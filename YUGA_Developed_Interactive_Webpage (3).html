@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YUGA 2027 | Explore Events</title>
+<style>
+:root{--gold:#e7bd68;--cream:#fff4df;--muted:#d9c1c7}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#5a1930,#260a15 55%,#17050b);color:var(--cream);font-family:Arial,sans-serif}
+header{text-align:center;padding:45px 18px 32px;background:#2b0915;border-bottom:1px solid #89613d}
+.kicker{font-size:11px;letter-spacing:5px;color:var(--gold);font-weight:bold}h1{font:bold clamp(52px,10vw,86px) Georgia,serif;letter-spacing:5px;color:var(--gold);margin:14px 0 0}.sub{font:italic 20px Georgia,serif}.meta{font-size:12px;letter-spacing:1.5px;color:var(--muted);margin-top:19px}
+main{max-width:1000px;margin:auto;padding:32px 18px 55px}.intro{text-align:center;margin-bottom:25px}.intro h2{font:28px Georgia,serif;color:var(--gold);margin:0 0 9px}.intro p{color:var(--muted);line-height:1.6;margin:0}
+.hint{display:inline-block;margin-top:14px;padding:8px 13px;border:1px dashed #9c7545;border-radius:30px;color:#f1dba9;font-size:12px}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.section{margin-top:48px}.section-title{text-align:center;font:28px Georgia,serif;color:var(--gold);margin:0 0 10px}.section-lead{text-align:center;color:var(--muted);line-height:1.6;margin:0 auto 22px;max-width:680px}.day-filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 22px}.filter{border:1px solid #956a40;background:#35101f;color:var(--cream);padding:9px 15px;border-radius:22px;cursor:pointer}.filter.active,.filter:hover{background:var(--gold);color:#2b0915}.event[hidden]{display:none}.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.feature{background:#3b1022;border:1px solid #79502f;border-radius:15px;padding:19px}.feature b{display:block;color:var(--gold);font:20px Georgia,serif;margin:8px 0}.feature p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}.day-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.day-panel{border:1px solid #79502f;background:#2e0c19;border-radius:14px;padding:17px}.day-panel h3{font-size:19px;color:var(--gold)}.day-panel p{font-size:13px;line-height:1.6;color:var(--muted)}.faq{max-width:760px;margin:auto}.faq details{background:#35101f;border:1px solid #79502f;border-radius:12px;margin:10px 0;padding:14px 17px}.faq summary{color:var(--gold);cursor:pointer;font-weight:bold}.faq p{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:0}.modal{max-height:90vh;overflow:auto}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.modal-tab{border:1px solid #956a40;background:#35101f;color:var(--cream);padding:8px 12px;border-radius:18px;cursor:pointer;font-size:12px}.modal-tab.active{background:var(--gold);color:#2b0915}.detail-panel{display:none}.detail-panel.active{display:block}.detail-panel ul{color:var(--muted);font-size:13px;line-height:1.8;padding-left:20px}.schedule-list{list-style:none;padding:0!important}.schedule-list li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #70452f;padding:9px 0}.schedule-list strong{color:var(--gold)}.note{font-size:11px;color:#d9c1c7;margin-top:15px;font-style:italic}
+.event{width:100%;text-align:left;color:inherit;background:linear-gradient(145deg,#50172b,#32101d);border:1px solid #956a40;border-radius:17px;padding:21px;cursor:pointer;transition:.2s;min-height:185px}
+.event:hover,.event:focus-visible{transform:translateY(-3px);border-color:var(--gold);outline:none;box-shadow:0 8px 25px #10020880}
+.emoji{font-size:34px}.day{display:block;color:var(--gold);font-size:10px;letter-spacing:1.3px;margin-top:13px}h3{font:bold 22px Georgia,serif;color:var(--cream);margin:8px 0}.tap{font-size:12px;color:#d8b96f}.arrow{float:right;color:var(--gold);font-size:20px}
+.overlay{position:fixed;inset:0;background:#100309e8;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}
+.modal{width:min(480px,100%);background:linear-gradient(145deg,#581a30,#2e0c19);border:1px solid var(--gold);border-radius:20px;padding:25px;box-shadow:0 20px 70px #0009;position:relative}
+.close{position:absolute;right:15px;top:12px;border:1px solid #a47a4d;background:transparent;color:var(--cream);border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
+.big{font-size:43px}.modal h2{font:28px Georgia,serif;color:var(--gold);margin:12px 38px 7px 0}.date{color:#f3dca7;font-size:12px;letter-spacing:1px}
+.timebox{margin:20px 0;padding:16px;border-radius:13px;background:#240813;border:1px solid #805833}.timebox small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px;margin-bottom:7px}.timebox strong{font-size:22px;color:var(--gold)}
+.modal p{color:var(--muted);line-height:1.65;font-size:14px}.info{font-size:12px;color:#f0d69e;border-top:1px solid #79502f;padding-top:13px;margin-top:15px}
+footer{text-align:center;color:#c9aab2;border-top:1px solid #70452f;padding:22px;font-size:11px;letter-spacing:1.5px}
+@media(max-width:500px){header{padding-top:35px}.events{grid-template-columns:1fr}.event{min-height:150px}}
+</style></head><body>
+<header><div class="kicker">VETIAS PRESENTS</div><h1>YUGA</h1><div class="sub">The Symphony of Culture</div><div class="meta">2–4 JANUARY 2027 &nbsp; • &nbsp; VETIAS CAMPUS</div></header>
+<main><section class="intro"><h2>Explore the Events</h2><p>Choose any programme to view its date, time and details.</p><div class="hint">✦ Tap an event card to see its schedule ✦</div></section>
+<section class="events" aria-label="Festival events">
+<button class="event" data-event="dance"><span class="emoji">💃</span><span class="arrow">↗</span><span class="day">DAY 1 • 2 JANUARY 2027</span><h3>Dance Competition</h3><span class="tap">Tap to view timing and details</span></button>
+<button class="event" data-event="music"><span class="emoji">🎤</span><span class="arrow">↗</span><span class="day">DAY 1 • 2 JANUARY 2027</span><h3>Music & Singing</h3><span class="tap">Tap to view timing and details</span></button>
+<button class="event" data-event="drama"><span class="emoji">🎭</span><span class="arrow">↗</span><span class="day">DAY 2 • 3 JANUARY 2027</span><h3>Drama & Theatre</h3><span class="tap">Tap to view timing and details</span></button>
+<button class="event" data-event="fashion"><span class="emoji">👗</span><span class="arrow">↗</span><span class="day">DAY 2 • 3 JANUARY 2027</span><h3>Fashion Show</h3><span class="tap">Tap to view timing and details</span></button>
+<button class="event" data-event="art"><span class="emoji">🎨</span><span class="arrow">↗</span><span class="day">DAY 3 • 4 JANUARY 2027</span><h3>Art & Creative Exhibition</h3><span class="tap">Tap to view timing and details</span></button>
+</section>
+<div class="section">
+ <div class="day-filters" aria-label="Filter events by day">
+  <button class="filter active" data-filter="all">All Events</button>
+  <button class="filter" data-filter="1">Day 1</button>
+  <button class="filter" data-filter="2">Day 2</button>
+  <button class="filter" data-filter="3">Day 3</button>
+ </div>
+</div>
+<section class="section">
+ <h2 class="section-title">Three Days of Celebration</h2>
+ <p class="section-lead">Explore the festival journey, from performances and theatre to fashion and creative displays.</p>
+ <div class="day-strip">
+  <article class="day-panel"><span class="emoji">🌟</span><h3>Day 1 · 2 January</h3><p>Start the celebration with dance, music and singing. Enjoy a lively showcase of performance and talent.</p></article>
+  <article class="day-panel"><span class="emoji">🎬</span><h3>Day 2 · 3 January</h3><p>Experience drama, theatre and the fashion show, featuring creativity, expression and teamwork.</p></article>
+  <article class="day-panel"><span class="emoji">🖼️</span><h3>Day 3 · 4 January</h3><p>Discover art, craft and creative exhibition displays made by students.</p></article>
+ </div>
+</section>
+<section class="section">
+ <h2 class="section-title">What Makes YUGA Special?</h2>
+ <p class="section-lead">A campus celebration of student expression, imagination and shared experiences.</p>
+ <div class="feature-grid">
+  <article class="feature"><span class="emoji">🎭</span><b>Stage & Performance</b><p>Enjoy different forms of live performance and artistic expression.</p></article>
+  <article class="feature"><span class="emoji">🤝</span><b>Team Spirit</b><p>Celebrate collaboration, preparation and the effort behind every programme.</p></article>
+  <article class="feature"><span class="emoji">✨</span><b>Creativity</b><p>Explore fresh ideas through music, fashion, theatre and visual art.</p></article>
+ </div>
+</section>
+<section class="section">
+ <h2 class="section-title">Festival FAQs</h2>
+ <p class="section-lead">A few helpful notes for visitors.</p>
+ <div class="faq">
+  <details><summary>Where is YUGA 2027 held?</summary><p>The event venue shown on this page is VETIAS Campus.</p></details>
+  <details><summary>How can I view an event's details?</summary><p>Select any event card. You can then switch between its overview, schedule and participation notes.</p></details>
+  <details><summary>Are the timings final?</summary><p>The timings displayed here are the timings currently listed on this webpage. Please confirm any final updates with the event organisers.</p></details>
+  <details><summary>Where can I find participation or registration information?</summary><p>Check the official instructions shared by the college or event organisers. This page does not contain a verified registration link.</p></details>
+ </div>
+</section>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="close" id="close" aria-label="Close">×</button><div class="big" id="modalEmoji">💃</div><h2 id="modalTitle">Dance Competition</h2><div class="date" id="modalDate"></div><div class="timebox"><small>EVENT TIMING</small><strong id="modalTime"></strong></div><p id="modalDescription"></p><div class="modal-actions" aria-label="Event information tabs">
+ <button class="modal-tab active" data-tab="overview">Overview</button>
+ <button class="modal-tab" data-tab="schedule">Schedule</button>
+ <button class="modal-tab" data-tab="participate">Participation</button>
+</div>
+ <div class="detail-panel active" id="panel-overview"><p id="modalExtra"></p><ul id="modalHighlights"></ul></div>
+ <div class="detail-panel" id="panel-schedule"><ul class="schedule-list" id="scheduleItems"></ul></div>
+ <div class="detail-panel" id="panel-participate"><p id="participationText"></p><ul><li>Follow the instructions shared by the organisers.</li><li>Arrive at the venue with enough time before the programme.</li><li>Respect the performers, participants and audience.</li></ul></div>
+ <div class="info">📍 Venue: VETIAS Campus</div>
+ <p class="note">Event details and timings should be confirmed with the organisers if any official update is announced.</p></div></div>
+<footer>YUGA 2027 &nbsp; • &nbsp; THE SYMPHONY OF CULTURE &nbsp; • &nbsp; VETIAS</footer>
+<script>
+const details={
+dance:{emoji:"💃",title:"Dance Competition",date:"2 JANUARY 2027 • DAY 1",time:"10:00 AM – 11:30 AM",description:"Enjoy energetic classical, folk and western dance performances. Students can showcase their rhythm, expression and stage talent."},
+music:{emoji:"🎤",title:"Music & Singing",date:"2 JANUARY 2027 • DAY 1",time:"12:00 PM – 1:30 PM",description:"A musical programme featuring solo singing, group singing and live performances across different styles."},
+drama:{emoji:"🎭",title:"Drama & Theatre",date:"3 JANUARY 2027 • DAY 2",time:"10:30 AM – 12:00 PM",description:"Watch creative skits and stage plays that bring stories to life through acting, dialogue and teamwork."},
+fashion:{emoji:"👗",title:"Fashion Show",date:"3 JANUARY 2027 • DAY 2",time:"2:00 PM – 3:30 PM",description:"A colourful runway event celebrating style, creativity, confidence and student design."},
+art:{emoji:"🎨",title:"Art & Creative Exhibition",date:"4 JANUARY 2027 • DAY 3",time:"10:00 AM – 12:00 PM",description:"Explore student drawings, paintings, crafts and creative displays in a lively exhibition."}};
+const overlay=document.getElementById("overlay");
+const extraDetails={
+ dance:{extra:"A celebration of movement and expression, bringing different dance styles to the stage.",highlights:["Classical, folk and western dance styles","Stage presentation and expression","Individual or group performance formats"],participation:"Participants should follow the event team's instructions about entry, music submission and performance order."},
+ music:{extra:"A musical gathering for singers and music lovers, with performances in different styles.",highlights:["Solo singing","Group singing","Live musical performances"],participation:"Participants should confirm song selection, performance format and any audio requirements with the organisers."},
+ drama:{extra:"A theatre programme where students use acting and storytelling to bring ideas to life.",highlights:["Creative skits and stage plays","Dialogue and acting","Teamwork and storytelling"],participation:"Participants should check the organiser's guidance about team size, script and stage requirements."},
+ fashion:{extra:"A runway showcase celebrating style, imagination and creative presentation.",highlights:["Creative styling and presentation","Runway walk","Confidence and stage presence"],participation:"Participants should follow the official theme, costume guidance and stage instructions shared by the organisers."},
+ art:{extra:"A space to appreciate student creativity through visual art and handmade displays.",highlights:["Drawings and paintings","Crafts and creative displays","Student artwork showcase"],participation:"Students displaying work should confirm submission, display size and setup instructions with the organisers."}
+};
+function openEvent(key){const d=details[key];if(!d)return;document.getElementById("modalEmoji").textContent=d.emoji;document.getElementById("modalTitle").textContent=d.title;document.getElementById("modalDate").textContent=d.date;document.getElementById("modalTime").textContent=d.time;document.getElementById("modalDescription").textContent=d.description;
+const x=extraDetails[key];document.getElementById("modalExtra").textContent=x.extra;
+document.getElementById("modalHighlights").innerHTML=x.highlights.map(v=>`<li>${v}</li>`).join("");
+document.getElementById("participationText").textContent=x.participation;
+document.getElementById("scheduleItems").innerHTML=`<li><span>Programme timing</span><strong>${d.time}</strong></li><li><span>Festival day</span><strong>${d.date.split(" • ")[1]}</strong></li><li><span>Venue</span><strong>VETIAS Campus</strong></li>`;
+document.querySelectorAll(".modal-tab").forEach(b=>b.classList.toggle("active",b.dataset.tab==="overview"));
+document.querySelectorAll(".detail-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-overview"));
+overlay.classList.add("show");document.getElementById("close").focus()}
+document.querySelectorAll(".event").forEach(card=>card.addEventListener("click",()=>openEvent(card.dataset.event)));
+document.querySelectorAll(".modal-tab").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll(".modal-tab").forEach(b=>b.classList.toggle("active",b===button));
+ document.querySelectorAll(".detail-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+button.dataset.tab));
+}));
+document.querySelectorAll(".filter").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===button));
+ document.querySelectorAll(".event").forEach(card=>{card.hidden=button.dataset.filter!=="all" && !card.querySelector(".day").textContent.includes("DAY "+button.dataset.filter+" •")});
+}));
+function closeModal(){overlay.classList.remove("show")}document.getElementById("close").addEventListener("click",closeModal);overlay.addEventListener("click",e=>{if(e.target===overlay)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+</script></body></html>
